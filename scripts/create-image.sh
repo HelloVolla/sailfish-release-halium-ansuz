@@ -104,9 +104,9 @@ echo "Create super.img..."
 kib=$((2**10)); mib=$((2**20))
 super_max_size=$((9216*$mib))
 group_size=$((super_max_size-$((4*$mib))))
-root_size=$((group_size-$((29*$mib))))
+root_size=$((group_size-$((30*$mib))))
 vendor_dlkm_size=$((18*$mib))
-system_dlkm_size=$((7*$mib))
+system_dlkm_size=$((8*$mib))
 
 ./lpunpack_and_lpmake/bin/lpmake \
       --metadata-size $((64*$kib)) --metadata-slots 2 \
