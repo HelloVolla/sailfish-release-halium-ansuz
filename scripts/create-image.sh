@@ -104,21 +104,15 @@ echo "Create super.img..."
 kib=$((2**10)); mib=$((2**20))
 super_max_size=$((9216*$mib))
 group_size=$((super_max_size-$((4*$mib))))
-root_size=$((group_size-$((30*$mib))))
-vendor_dlkm_size=$((18*$mib))
-system_dlkm_size=$((8*$mib))
+root_size=$((group_size-$((4*$mib))))
 
-./lpunpack_and_lpmake/bin/lpmake \
+lpunpack_and_lpmake/bin/lpmake \
       --metadata-size $((64*$kib)) --metadata-slots 2 \
       --sparse --super-name super \
       --device super:$super_max_size \
       --group sailfish:$group_size \
       --partition system_a:none:$root_size:sailfish \
       --image system_a=$OUTPUTDIR/sfe-$DEVICE-$RELEASE$EXTRA_NAME/root.img \
-      --partition system_dlkm:readonly:$system_dlkm_size:sailfish \
-      --image system_dlkm=/share/system_dlkm.img \
-      --partition vendor_dlkm:readonly:$vendor_dlkm_size:sailfish \
-      --image vendor_dlkm=/share/vendor_dlkm.img \
       --output $OUTPUTDIR/sfe-$DEVICE-$RELEASE$EXTRA_NAME/super.img
 
 echo "Pack final image..."
